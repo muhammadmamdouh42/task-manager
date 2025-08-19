@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+## Task Manager (Expo Router + React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Lightweight, offline-first task manager with swipe actions, undo, and local persistence. Built with Expo Router and React Native.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Add tasks**: Type in the input and press the plus button or Return.
+- **Mark complete/incomplete**:
+  - Tap a task row, or
+  - **Swipe left** on a task to toggle completion.
+- **Delete**:
+  - Tap the trash icon, or
+  - **Swipe right** on a task to delete.
+- **Undo actions**: A toast appears after delete/clear; tap **Undo** within ~2.5s to restore.
+- **Completed section**: Collapsible list with a count; optional one-tap **Clear** for all completed tasks (with Undo).
+- **Persistent storage**: Tasks are saved locally using AsyncStorage and reloaded on next launch.
+- **Smooth animations**: Layout animations for adding/removing/expanding.
+- **Theme-aware UI**: Adapts to system light/dark mode.
 
-   ```bash
-   npm install
-   ```
+## Setup and Run
 
-2. Start the app
+### Prerequisites
+- Node.js and npm
+- For device/simulator testing: Xcode (iOS) and/or Android Studio (Android), or the Expo Go app
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### Install dependencies
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Start the development server
+```bash
+npm run start
+# or
+npx expo start
+```
 
-## Learn more
+Choose a target from the Expo Dev Tools:
+- `npm run ios` – launch iOS Simulator
+- `npm run android` – launch Android Emulator
+- `npm run web` – run in a web browser
 
-To learn more about developing your project with Expo, look at the following resources:
+### Useful scripts
+- `npm run lint` – lint the project
+- `npm run reset-project` – clean starter artifacts (safe to ignore for normal use)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## How to Use
+- Type a task and add it with the plus button or Return.
+- Tap a task to toggle completion.
+- Swipe left to complete/uncomplete; swipe right to delete.
+- Expand the **Completed (N)** header to view completed tasks; tap **Clear** to remove all completed (Undo available).
 
-## Join the community
+## Project Structure
+- `app/index.tsx` – main screen and all task interactions
+- `app/_layout.tsx` – navigation stack and theme provider
+- `components/ThemedText.tsx`, `components/ThemedView.tsx` – theme helpers
+- `constants/Colors.ts` – light/dark palettes
+- `hooks/useColorScheme.ts` (+ `.web.ts`) – color scheme hook
+- `app.json` – Expo config (icons, splash, web output)
 
-Join our community of developers creating universal apps.
+## Third‑party Libraries
+- `expo-router` – file‑based routing and navigation
+- `@react-navigation/native` – theming provider used by the router
+- `react-native-gesture-handler` – `Swipeable` rows for left/right actions
+- `react-native-reanimated` – animation engine required by gesture handler and used by the app
+- `@react-native-async-storage/async-storage` – local, on‑device persistence for tasks
+- `@expo/vector-icons` – Material Icons for add, checkbox, delete
+- `expo-status-bar` – status bar control
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Note: Other Expo packages are present via the template and configuration (icons, splash screen, linking) even if not directly referenced in app code.
+
+## Notes & Tips
+- Data is stored only on the device via AsyncStorage; uninstalling or clearing app data will remove tasks.
+- On web, swipe gestures may feel different; you can always use the tap actions.
+- If the dev server misbehaves, try clearing the cache: `npx expo start -c`.

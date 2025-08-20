@@ -1,4 +1,4 @@
-## Task Manager (Expo Router + React Native)
+## Task Manager (React Native)
 
 Lightweight, offline-first task manager with swipe actions, undo, and local persistence. Built with Expo Router and React Native.
 
@@ -51,12 +51,29 @@ Choose a target from the Expo Dev Tools:
 - Expand the **Completed (N)** header to view completed tasks; tap **Clear** to remove all completed (Undo available).
 
 ## Project Structure
-- `app/index.tsx` – main screen and all task interactions
-- `app/_layout.tsx` – navigation stack and theme provider
-- `components/ThemedText.tsx`, `components/ThemedView.tsx` – theme helpers
-- `constants/Colors.ts` – light/dark palettes
-- `hooks/useColorScheme.ts` (+ `.web.ts`) – color scheme hook
-- `app.json` – Expo config (icons, splash, web output)
+
+Separation of concerns with clear ownership of UI, state, side-effects, and domain types.
+
+- `app/index.tsx` – route entry; delegates to `screens/HomeScreen`.
+- `app/_layout.tsx` – router layout and theme provider.
+- `screens/HomeScreen.tsx` – presentation-only screen; composes UI components and the `useTasks` hook.
+- `hooks/useTasks.ts` – source of truth for task state, derived data, undo/toast, animations, and persistence triggers.
+- `services/taskStorage.ts` – AsyncStorage read/write for tasks.
+- `components/ThemedText.tsx`, `components/ThemedView.tsx` – theme-aware primitives.
+- `components/tasks/TaskRow.tsx` – swipeable task row with complete/delete actions.
+- `components/tasks/UndoToast.tsx` – animated undo toast component.
+- `types/task.ts` – domain `Task` type.
+- `constants/Colors.ts` – light/dark palettes.
+- `hooks/useColorScheme.ts` (+ `.web.ts`) – color scheme hook.
+- `app.json` – Expo config (icons, splash, web output).
+
+Path aliasing is configured in `tsconfig.json` via `@/*` → project root.
+
+## State & Data Flow
+
+- `useTasks` manages all task operations (`add`, `toggle`, `delete`, `clear`, `undo`) and derives lists/counters.
+- Persistence is handled by calling `services/taskStorage` after initial hydration.
+- UI components (`TaskRow`, `UndoToast`) are stateless and driven by props.
 
 ## Third‑party Libraries
 - `expo-router` – file‑based routing and navigation
